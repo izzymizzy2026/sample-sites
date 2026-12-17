@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sample page for H.R. Peterson Co.</title>
+<meta name="description" content="Sample design for H.R. Peterson Co., 814 Prior Ave. N, St. Paul. Not the official website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Structured data for the real site. No aggregateRating. Hours left out until the owner confirms them. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Store",
+  "name": "H.R. Peterson Co.",
+  "telephone": "+1-651-646-4529",
+  "faxNumber": "+1-651-646-8792",
+  "email": "info@hrpeterson.com",
+  "foundingDate": "1939",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "814 Prior Ave. N",
+    "addressLocality": "St. Paul",
+    "addressRegion": "MN",
+    "postalCode": "55104",
+    "addressCountry": "US"
+  },
+  "areaServed": "Twin Cities, MN"
+}
+</script>
+<style>
+/* Lenis 1.3.30 recommended CSS (MIT, darkroomengineering/lenis) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch],
+.lenis [data-lenis-prevent-vertical],
+.lenis [data-lenis-prevent-horizontal] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+.lenis.lenis-autoToggle {
+  transition-property: overflow;
+  transition-duration: 1ms;
+  transition-behavior: allow-discrete;
+}
+
+:root {
+  --navy: #0E1820;
+  --navy-mid: #14222D;
+  --teal: #3CC4E6;
+  --teal-glow: rgba(60, 196, 230, 0.14);
+  --amber: #F2C14E;
+  --off-white: #EEF4F6;
+  --text-muted: rgba(238, 244, 246, 0.70);
+  --card-bg: rgba(60, 196, 230, 0.06);
+  --card-border: rgba(60, 196, 230, 0.16);
+
+  /* transitions-dev motion tokens */
+  --duration-fast: 250ms;
+  --duration-slow: 400ms;
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --acc-expand: 250ms;
+  --acc-collapse: 250ms;
+  --acc-chevron: 250ms;
+  --acc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --reel-step-dur: 130ms;
+  --reel-stagger: 90ms;
+  --reel-ease: cubic-bezier(0.35, -0.02, 0.43, 1);
+  --reel-cell: 1.2em;
+  --reel-side-scale: 0.7;
+  --reel-side-offset: 0.52em;
+  --reel-side-blur: max(0.067em, 0.171em - 2.1px);
+  --reel-side-opacity: 0.17;
+  --reel-center-scale: 0.9;
+  --reel-center-blur: 0.042em;
+  --reel-antic-dur: 100ms;
+  --reel-antic-scale: 0.94;
+  --reel-antic-lift: 0.125em;
+  --reel-land-dur: 740ms;
+  --reel-land-peak: 1.03;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--navy);
+  color: var(--off-white);
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+section { padding: 120px 24px; }
+
+.sample-banner {
+  position: relative; z-index: 20;
+  background: var(--amber); color: #1E1604;
+  text-align: center; font-size: 14px; font-weight: 600;
+  padding: 8px 16px;
+}
+
+/* Nav */
+.nav {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  max-width: 1200px; margin: 0 auto; padding: 20px 24px;
+}
+.logo { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; text-decoration: none; }
+.logo span { color: var(--teal); }
+.nav-call { font-weight: 600; text-decoration: none; font-size: 16px; }
+.nav-call:hover { color: var(--teal); }
+
+/* Buttons */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--teal); color: var(--navy);
+  font-size: 18px; font-weight: 600; text-decoration: none;
+  padding: 18px 30px; border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(60, 196, 230, 0.25);
+  transition: transform var(--duration-fast) var(--ease-smooth-out), filter var(--duration-fast) var(--ease-smooth-out), box-shadow var(--duration-fast) var(--ease-smooth-out);
+}
+.btn-primary:hover { transform: translateY(-3px); filter: brightness(1.08); box-shadow: 0 16px 40px rgba(60, 196, 230, 0.35); }
+.btn-primary:focus-visible, .btn-ghost:focus-visible, .t-acc-head:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+.btn-primary svg { width: 20px; height: 20px; }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--off-white); text-decoration: none; font-weight: 600; font-size: 17px;
+  padding: 16px 24px; border-radius: 999px; border: 1px solid rgba(238, 244, 246, 0.25);
+  transition: border-color var(--duration-fast) var(--ease-smooth-out), background var(--duration-fast) var(--ease-smooth-out);
+}
+.btn-ghost:hover { border-color: var(--off-white); background: rgba(238, 244, 246, 0.06); }
+
+.eyebrow {
+  display: inline-block; font-size: 13px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.2em; color: var(--teal);
+  margin-bottom: 20px;
+}
+
+/* Hero */
+.hero {
+  position: relative; min-height: 100vh; overflow: hidden;
+  display: flex; align-items: center; padding: 140px 24px 100px;
+}
+.hero .container { position: relative; z-index: 2; width: 100%; }
+.hero h1 {
+  font-size: 80px; font-weight: 800; line-height: 1.02; letter-spacing: -0.035em;
+  max-width: 11ch; margin-bottom: 24px;
+}
+.hero h1 em { font-style: normal; color: var(--teal); }
+.hero .subtitle { font-size: 19px; color: var(--text-muted); max-width: 34rem; margin-bottom: 36px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.hero-shapes-back, .hero-shapes-mid { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.shape { position: absolute; border-radius: 50%; }
+.hero-shapes-back .shape-a { width: 620px; height: 620px; right: -160px; top: -120px; background: radial-gradient(circle, rgba(60,196,230,0.30), transparent 65%); filter: blur(40px); animation: floatA 14s ease-in-out infinite; }
+.hero-shapes-back .shape-b { width: 460px; height: 460px; left: -180px; bottom: -160px; background: radial-gradient(circle, rgba(242,193,78,0.16), transparent 65%); filter: blur(50px); animation: floatB 18s ease-in-out infinite; }
+.hero-shapes-mid .shape-c { width: 220px; height: 220px; right: 14%; top: 26%; border: 2px solid rgba(60,196,230,0.35); animation: floatC 11s ease-in-out infinite; }
+.hero-shapes-mid .shape-d { width: 90px; height: 90px; right: 30%; bottom: 18%; border: 2px dashed rgba(238,244,246,0.18); animation: floatA 9s ease-in-out infinite; }
+/* Wrench mark inside the ring */
+.hero-shapes-mid .gear { position: absolute; right: calc(14% + 70px); top: calc(26% + 70px); width: 80px; height: 80px; opacity: 0.55; animation: spin 30s linear infinite; }
+@keyframes floatA { 0%,100% { transform: translate(0,0) rotate(0deg); } 50% { transform: translate(20px,-30px) rotate(8deg); } }
+@keyframes floatB { 0%,100% { transform: translate(0,0) rotate(0deg); } 50% { transform: translate(-24px,18px) rotate(-6deg); } }
+@keyframes floatC { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-14px,22px) scale(1.05); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+.scroll-down {
+  position: absolute; left: 50%; bottom: 32px; z-index: 2; margin-left: -14px;
+  width: 28px; height: 28px; color: var(--text-muted);
+  animation: bounce 2s ease-in-out infinite;
+}
+@keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+
+/* Proof band with spinning counters */
+.proof { padding: 70px 24px; background: var(--navy-mid); border-top: 1px solid var(--card-border); border-bottom: 1px solid var(--card-border); }
+.proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; text-align: center; }
+.stat-num { font-size: 64px; font-weight: 800; letter-spacing: -0.03em; color: var(--off-white); line-height: 1.1; }
+.stat-num .unit { color: var(--teal); }
+.stat-label { color: var(--text-muted); font-size: 16px; margin-top: 6px; }
+.t-reel { display: inline-flex; align-items: center; height: var(--reel-cell); font-variant-numeric: tabular-nums; }
+.t-reel-col { position: relative; display: inline-block; height: var(--reel-cell); line-height: var(--reel-cell); }
+.t-reel-sizer { visibility: hidden; }
+.t-reel-digit { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; will-change: transform, filter, opacity; }
+.t-reel-sep { display: inline-block; height: var(--reel-cell); line-height: var(--reel-cell); }
+
+/* Features */
+.section-head { max-width: 40rem; margin-bottom: 56px; }
+h2 { font-size: 56px; font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 16px; }
+.section-head p { color: var(--text-muted); }
+.features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; perspective: 900px; }
+.feature-card {
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: 20px; padding: 32px 26px;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+.feature-card:hover { transform: translateY(-6px); border-color: var(--teal); }
+.feature-card svg { width: 28px; height: 28px; stroke: var(--teal); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 18px; }
+.feature-card h3 { font-size: 22px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.01em; }
+.feature-card p { font-size: 16px; color: var(--text-muted); }
+
+/* Services placeholder */
+.services { background: var(--navy-mid); }
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.service-slot {
+  border: 2px dashed rgba(238,244,246,0.18); border-radius: 16px; padding: 26px;
+  color: var(--text-muted); font-size: 16px; min-height: 120px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.service-slot strong { color: var(--off-white); font-size: 18px; display: block; margin-bottom: 4px; }
+.note { margin-top: 20px; font-size: 14px; color: var(--text-muted); }
+
+/* Visit: hours + map link */
+.visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.panel { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; padding: 36px; }
+.panel h3 { font-size: 24px; margin-bottom: 18px; }
+.hours { list-style: none; }
+.hours li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(238,244,246,0.08); }
+.hours li:last-child { border-bottom: 0; }
+.hours .today { color: var(--teal); font-weight: 600; }
+.address { font-size: 22px; font-weight: 600; line-height: 1.4; margin-bottom: 24px; }
+.map-art { height: 150px; border-radius: 14px; margin-bottom: 24px; background:
+  linear-gradient(90deg, transparent 48%, rgba(238,244,246,0.10) 48% 52%, transparent 52%),
+  linear-gradient(0deg, transparent 30%, rgba(238,244,246,0.08) 30% 33%, transparent 33%),
+  linear-gradient(0deg, transparent 68%, rgba(238,244,246,0.08) 68% 71%, transparent 71%),
+  var(--navy-mid); position: relative; overflow: hidden; }
+.map-art::after { content: ""; position: absolute; left: calc(50% - 9px); top: calc(50% - 22px); width: 18px; height: 18px; background: var(--teal); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 0 0 8px var(--teal-glow); }
+
+/* FAQ accordion (transitions-dev #21) */
+.faq-list { max-width: 820px; }
+.t-acc { border-bottom: 1px solid rgba(238,244,246,0.12); }
+.t-acc-head {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 20px;
+  background: none; border: 0; color: var(--off-white); cursor: pointer;
+  font: 600 20px/1.4 "Inter", sans-serif; text-align: left; padding: 24px 0;
+}
+.t-acc-chevron svg { width: 20px; height: 20px; stroke: var(--teal); fill: none; stroke-width: 2; }
+.t-acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--acc-collapse) var(--acc-ease); }
+.t-acc[data-open="true"] .t-acc-panel { grid-template-rows: 1fr; transition: grid-template-rows var(--acc-expand) var(--acc-ease); }
+.t-acc-panel-inner { overflow: hidden; opacity: 0; filter: blur(2px); color: var(--text-muted); transition: opacity var(--acc-collapse) var(--acc-ease), filter var(--acc-collapse) var(--acc-ease); }
+.t-acc[data-open="true"] .t-acc-panel-inner { opacity: 1; filter: blur(0); transition: opacity var(--acc-expand) var(--acc-ease), filter var(--acc-expand) var(--acc-ease); }
+.t-acc-panel-inner p { padding-bottom: 24px; }
+.t-acc-chevron { display: inline-flex; transform: scaleY(1); transform-origin: center; transition: transform var(--acc-chevron) var(--acc-ease); }
+.t-acc-chevron path { vector-effect: non-scaling-stroke; }
+.t-acc[data-open="true"] .t-acc-chevron { transform: scaleY(-1); }
+
+/* Closing CTA */
+.closing-cta { background: var(--navy-mid); text-align: center; padding: 120px 24px; position: relative; overflow: hidden; }
+.closing-cta h2 { font-size: 60px; max-width: 14ch; margin: 0 auto 18px; }
+.closing-cta p { color: var(--text-muted); max-width: 32rem; margin: 0 auto 40px; }
+.cta-glow { position: relative; display: inline-block; }
+.cta-glow::before { content: ""; position: absolute; inset: -90px -140px; background: radial-gradient(circle, var(--teal-glow) 0%, transparent 70%); z-index: 0; }
+.cta-glow .btn-primary { position: relative; z-index: 1; }
+
+footer { padding: 40px 24px 120px; text-align: center; font-size: 14px; color: var(--text-muted); }
+
+/* Sticky call bar on phones */
+.call-bar { display: none; }
+
+@media (max-width: 900px) {
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero h1 { font-size: 64px; }
+  h2 { font-size: 46px; }
+  .closing-cta h2 { font-size: 48px; }
+  .hero-shapes-mid .shape-c, .hero-shapes-mid .gear { display: none; }
+}
+@media (max-width: 580px) {
+  section { padding: 80px 20px; }
+  .features-grid, .services-grid, .visit-grid, .proof-grid { grid-template-columns: 1fr; }
+  .proof-grid { gap: 24px; }
+  .hero { padding: 120px 20px 90px; }
+  .hero h1 { font-size: 52px; }
+  h2 { font-size: 38px; }
+  .closing-cta h2 { font-size: 40px; }
+  .stat-num { font-size: 52px; }
+  .nav-call { display: none; }
+  .panel { padding: 26px; }
+  .call-bar {
+    display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 30;
+    justify-content: center; align-items: center; gap: 10px;
+    background: var(--teal); color: var(--navy); font-weight: 700; font-size: 18px;
+    text-decoration: none; padding: 16px; border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  }
+  .call-bar svg { width: 20px; height: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shape, .gear, .scroll-down { animation: none !important; }
+  .t-reel-digit { filter: none !important; }
+  .t-acc-panel, .t-acc-panel-inner, .t-acc-chevron { transition: none !important; }
+  .feature-card, .btn-primary { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="sample-banner" role="note">Sample design. This is not the official website of H.R. Peterson Co.</div>
+
+<main id="top">
+<section class="hero">
+  <nav class="nav" aria-label="Main">
+  <a class="logo" href="#top">H.R. <span>Peterson</span></a>
+  <a class="nav-call" href="tel:+16516464529">(651) 646-4529</a>
+</nav>
+  <div class="hero-shapes-back" aria-hidden="true"><div class="shape shape-a"></div><div class="shape shape-b"></div></div>
+  <div class="hero-shapes-mid" aria-hidden="true">
+    <div class="shape shape-c"></div><div class="shape shape-d"></div>
+    <svg class="gear" viewBox="0 0 24 24" fill="none" stroke="#3CC4E6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.7 12 2.7z"/></svg>
+  </div>
+  <div class="container">
+    <span class="eyebrow">Water filtration · Pneumatics · St. Paul</span>
+    <h1>Clean water. <em>Working valves.</em></h1>
+    <p class="subtitle">Filters for homes, businesses and industry, plus pneumatic valves and cylinders. Serving customers from Prior Avenue since 1939.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="tel:+16516464529"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+        Call (651) 646-4529</a>
+      <a class="btn-ghost" href="mailto:info@hrpeterson.com">Email us</a>
+    </div>
+  </div>
+  <svg class="scroll-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+</section>
+
+<section class="proof" aria-label="At a glance">
+  <div class="container proof-grid"><div><div class="stat-num"><span class="t-reel" data-value="1939">1939</span></div><div class="stat-label">Serving customers since</div></div><div><div class="stat-num"><span class="t-reel" data-value="40+">40+</span></div><div class="stat-label">Years supplying pneumatics</div></div><div><div class="stat-num"><span class="t-reel" data-value="3">3</span></div><div class="stat-label">Filter markets: home, commercial, industrial</div></div></div>
+</section>
+
+<section class="features" id="why">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">What we do</span>
+      <h2>Two trades, one call.</h2>
+      <p>Tell us what you're filtering or what's leaking air. We'll point you to the right part.</p>
+    </div>
+    <div class="features-grid"><article class="feature-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.7 12 2.7z"/></svg><h3>Water filters</h3><p>Water filters, reverse osmosis, carbon filters and housings.</p></article><article class="feature-card"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><h3>Pneumatics</h3><p>Valves, cylinders and related devices for manufacturing.</p></article><article class="feature-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><h3>Valve and cylinder repair</h3><p>Often next-day turnaround when downtime is expensive.</p></article><article class="feature-card"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Since 1939</h3><p>A St. Paul company for over 80 years.</p></article></div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Products</span>
+      <h2>Filter products.</h2>
+      <p>Product lines from your current site. Photos, specs and prices go in each space.</p>
+    </div>
+    <div class="services-grid"><div class="service-slot"><strong>Counter top units</strong>Details added by the owner</div><div class="service-slot"><strong>Under sink filters</strong>Details added by the owner</div><div class="service-slot"><strong>Under sink reverse osmosis</strong>Details added by the owner</div><div class="service-slot"><strong>Whole house filters</strong>Details added by the owner</div><div class="service-slot"><strong>In-line filters</strong>Details added by the owner</div><div class="service-slot"><strong>Watermaker filters</strong>Details added by the owner</div></div>
+    <p class="note">Sample: details and photos are left as empty spaces on purpose so nothing is guessed. The owner fills them in.</p>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Contact</span>
+      <h2>Reach us.</h2>
+    </div>
+    <div class="visit-grid">
+      <div class="panel">
+        <h3>Phone and email</h3>
+        <ul class="hours"><li data-days=""><span>Phone</span><span><a href="tel:+16516464529">(651) 646-4529</a></span></li><li data-days=""><span>Toll free</span><span><a href="tel:+18006464505">(800) 646-4505</a></span></li><li data-days=""><span>Fax</span><span>(651) 646-8792</span></li><li data-days=""><span>Email</span><span><a href="mailto:info@hrpeterson.com">info@hrpeterson.com</a></span></li><li data-days=""><span>Hours</span><span>Call to check</span></li></ul>
+      </div>
+      <div class="panel">
+        <h3>Find us</h3>
+        <div class="map-art" aria-hidden="true"></div>
+        <p class="address">814 Prior Ave. N<br>St. Paul, MN 55104</p>
+        <a class="btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=814+Prior+Ave+N+St+Paul+MN+55104" target="_blank" rel="noopener">Get directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Questions</span>
+      <h2>Quick answers.</h2>
+    </div>
+    <div class="faq-list"><div class="t-acc" data-open="false"><button class="t-acc-head" aria-expanded="false" aria-controls="faq1">Which markets do your pneumatic products serve?
+<span class="t-acc-chevron"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button><div class="t-acc-panel" id="faq1"><div class="t-acc-panel-inner"><p>Manufacturing, plus mobile equipment (cranes and earth moving), marine engine and transmission controls, and oil and water well drill rigs.</p></div></div></div><div class="t-acc" data-open="false"><button class="t-acc-head" aria-expanded="false" aria-controls="faq2">Do you repair valves and cylinders?
+<span class="t-acc-chevron"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button><div class="t-acc-panel" id="faq2"><div class="t-acc-panel-inner"><p>Yes. We repair valves and cylinders, often with next-day turnaround when downtime is expensive.</p></div></div></div><div class="t-acc" data-open="false"><button class="t-acc-head" aria-expanded="false" aria-controls="faq3">How do I order or ask about a filter?
+<span class="t-acc-chevron"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button><div class="t-acc-panel" id="faq3"><div class="t-acc-panel-inner"><p>Call (651) 646-4529, toll free (800) 646-4505, or email info@hrpeterson.com.</p></div></div></div></div>
+  </div>
+</section>
+
+<section class="closing-cta">
+  <div class="container">
+    <h2>Need a filter or a valve?</h2>
+    <p>Call and tell us what you're working with.</p>
+    <div class="cta-glow">
+      <a class="btn-primary" href="tel:+16516464529">Call (651) 646-4529</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>H.R. Peterson Co. · 814 Prior Ave. N, St. Paul, MN 55104 · (651) 646-4529</p>
+  <p>Sample for discussion. Facts come from hrpeterson.com (December 2026) and need the owner's confirmation.</p>
+</footer>
+
+<a class="call-bar" href="tel:+16516464529"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+  Call H.R. Peterson
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script>/* Lenis 1.3.30 (MIT, darkroomengineering/lenis), inlined */
+(function(){var e=`1.3.30`;function t(e,t,n){return Math.max(e,Math.min(t,n))}function n(e,t,n){return(1-n)*e+n*t}function r(e,t,r,i){return n(e,t,1-Math.exp(-r*i))}function i(e,t){return(e%t+t)%t}var a=class{isRunning=!1;value=0;from=0;to=0;currentTime=0;lerp;duration;easing;onUpdate;advance(e){if(!this.isRunning)return;let n=!1;if(this.duration&&this.easing){this.currentTime+=e;let r=t(0,this.currentTime/this.duration,1);n=r>=1;let i=n?1:this.easing(r);this.value=this.from+(this.to-this.from)*i}else this.lerp?(this.value=r(this.value,this.to,this.lerp*60,e),Math.abs(this.to-this.value)<.05&&(this.value=this.to,n=!0)):(this.value=this.to,n=!0);n&&this.stop(),this.onUpdate?.(this.value,n)}stop(){this.isRunning=!1}fromTo(e,t,{lerp:n,duration:r,easing:i,onStart:a,onUpdate:o}){this.from=this.value=e,this.to=t,this.lerp=n,this.duration=r,this.easing=i,this.currentTime=0,this.isRunning=!0,a?.(),this.onUpdate=o}};function o(e,t){let n;return function(...r){clearTimeout(n),n=setTimeout(()=>{n=void 0,e.apply(this,r)},t)}}var s=class{wrapper;content;width=0;height=0;scrollHeight=0;scrollWidth=0;debouncedResize;wrapperResizeObserver;contentResizeObserver;constructor(e,t,{autoResize:n=!0,debounce:r=250}={}){this.wrapper=e,this.content=t,n&&(this.debouncedResize=o(this.resize,r),this.wrapper instanceof Window?window.addEventListener(`resize`,this.debouncedResize):(this.wrapperResizeObserver=new ResizeObserver(this.debouncedResize),this.wrapperResizeObserver.observe(this.wrapper)),this.contentResizeObserver=new ResizeObserver(this.debouncedResize),this.contentResizeObserver.observe(this.content)),this.resize()}destroy(){this.wrapperResizeObserver?.disconnect(),this.contentResizeObserver?.disconnect(),this.wrapper===window&&this.debouncedResize&&window.removeEventListener(`resize`,this.debouncedResize)}resize=()=>{this.onWrapperResize(),this.onContentResize()};onWrapperResize=()=>{this.wrapper instanceof Window?(this.width=window.innerWidth,this.height=window.innerHeight):(this.width=this.wrapper.clientWidth,this.height=this.wrapper.clientHeight)};onContentResize=()=>{this.wrapper instanceof Window?(this.scrollHeight=this.content.scrollHeight,this.scrollWidth=this.content.scrollWidth):(this.scrollHeight=this.wrapper.scrollHeight,this.scrollWidth=this.wrapper.scrollWidth)};get limit(){return{x:this.scrollWidth-this.width,y:this.scrollHeight-this.height}}},c=class{events={};emit(e,...t){let n=this.events[e]||[];for(let e=0,r=n.length;e<r;e++)n[e]?.(...t)}on(e,t){return this.events[e]?this.events[e].push(t):this.events[e]=[t],()=>{this.events[e]=this.events[e]?.filter(e=>t!==e)}}off(e,t){this.events[e]=this.events[e]?.filter(e=>t!==e)}destroy(){this.events={}}};let l={passive:!1};function u(e,t){return e===1?16.666666666666668:e===2?t:1}var d=class{element;options;touchStart={x:0,y:0};lastDelta={x:0,y:0};window={width:0,height:0};emitter=new c;constructor(e,t={wheelMultiplier:1,touchMultiplier:1}){this.element=e,this.options=t,window.addEventListener(`resize`,this.onWindowResize),this.onWindowResize(),this.element.addEventListener(`wheel`,this.onWheel,l),this.element.addEventListener(`touchstart`,this.onTouchStart,l),this.element.addEventListener(`touchmove`,this.onTouchMove,l),this.element.addEventListener(`touchend`,this.onTouchEnd,l)}on(e,t){return this.emitter.on(e,t)}destroy(){this.emitter.destroy(),window.removeEventListener(`resize`,this.onWindowResize),this.element.removeEventListener(`wheel`,this.onWheel,l),this.element.removeEventListener(`touchstart`,this.onTouchStart,l),this.element.removeEventListener(`touchmove`,this.onTouchMove,l),this.element.removeEventListener(`touchend`,this.onTouchEnd,l)}onTouchStart=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:0,y:0},this.emitter.emit(`scroll`,{deltaX:0,deltaY:0,event:e})};onTouchMove=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e,r=-(t-this.touchStart.x)*this.options.touchMultiplier,i=-(n-this.touchStart.y)*this.options.touchMultiplier;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:r,y:i},this.emitter.emit(`scroll`,{deltaX:r,deltaY:i,event:e})};onTouchEnd=e=>{this.emitter.emit(`scroll`,{deltaX:this.lastDelta.x,deltaY:this.lastDelta.y,event:e})};onWheel=e=>{let{deltaX:t,deltaY:n,deltaMode:r}=e,i=u(r,this.window.width),a=u(r,this.window.height);t*=i,n*=a,t*=this.options.wheelMultiplier,n*=this.options.wheelMultiplier,this.emitter.emit(`scroll`,{deltaX:t,deltaY:n,event:e})};onWindowResize=()=>{this.window={width:window.innerWidth,height:window.innerHeight}}};let f=e=>Math.min(1,1.001-2**(-10*e)),p=/* @__PURE__ */ new WeakMap;var m=class n{_isScrolling=!1;_isStopped=!1;_isLocked=!1;_isManuallyLocked=!1;_preventNextNativeScrollEvent=!1;_resetVelocityTimeout=null;_rafId=null;_isDraggingSelection=!1;nestedInstances=/* @__PURE__ */ new Set;_nestedSweepFrame=0;_adopter=null;reducedMotionMediaQuery=window.matchMedia(`(prefers-reduced-motion: reduce)`);isTouching;isIos;time=0;userData={};lastVelocity=0;velocity=0;direction=0;options;targetScroll;animatedScroll;animate=new a;emitter=new c;dimensions;virtualScroll;static get(e){return p.get(e)}constructor({wrapper:t=window,content:n=document.documentElement,eventsTarget:r=t,smoothWheel:i=!0,syncTouch:a=!1,syncTouchLerp:o=.075,touchInertiaExponent:c=1.7,duration:l,easing:u,lerp:m=.1,infinite:h=!1,orientation:g=`vertical`,gestureOrientation:_=g===`horizontal`?`both`:`vertical`,touchMultiplier:v=1,wheelMultiplier:y=1,autoResize:b=!0,prevent:x,virtualScroll:S,overscroll:C=!0,autoRaf:w=!1,anchors:T=!1,autoToggle:E=!1,allowNestedScroll:D=!1,__experimental__naiveDimensions:O=!1,naiveDimensions:k=O,stopInertiaOnNavigate:A=!1,respectReducedMotion:j=!0}={}){window.lenisVersion=e,window.lenis||(window.lenis={}),window.lenis.version=e,g===`horizontal`&&(window.lenis.horizontal=!0),a===!0&&(window.lenis.touch=!0),this.isIos=/(iPad|iPhone|iPod)/g.test(navigator.userAgent),t&&t!==document.documentElement||(t=window),typeof l==`number`&&typeof u!=`function`?u=f:typeof u==`function`&&typeof l!=`number`&&(l=1),this.options={wrapper:t,content:n,eventsTarget:r,smoothWheel:i,syncTouch:a,syncTouchLerp:o,touchInertiaExponent:c,duration:l,easing:u,lerp:m,infinite:h,gestureOrientation:_,orientation:g,touchMultiplier:v,wheelMultiplier:y,autoResize:b,prevent:x,virtualScroll:S,overscroll:C,autoRaf:w,anchors:T,autoToggle:E,allowNestedScroll:D,naiveDimensions:k,stopInertiaOnNavigate:A,respectReducedMotion:j},this.dimensions=new s(t,n,{autoResize:b}),this.updateClassName(),this.targetScroll=this.animatedScroll=this.actualScroll,this.options.wrapper.addEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.addEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.addEventListener(`click`,this.onClick),this.options.wrapper.addEventListener(`pointerdown`,this.onPointerDown),this.virtualScroll=new d(r,{touchMultiplier:v,wheelMultiplier:y}),this.virtualScroll.on(`scroll`,this.onVirtualScroll),this.options.autoToggle&&(this.checkOverflow(),this.rootElement.addEventListener(`transitionend`,this.onTransitionEnd)),p.set(this.rootElement,this)}destroy(){for(let e of this.nestedInstances)e.destroy();this.nestedInstances.clear(),p.get(this.rootElement)===this&&p.delete(this.rootElement),this.emitter.destroy(),this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this.options.wrapper.removeEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.removeEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),this.options.wrapper.removeEventListener(`pointerdown`,this.onPointerDown),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.removeEventListener(`click`,this.onClick),this.options.autoToggle&&this.rootElement.removeEventListener(`transitionend`,this.onTransitionEnd),this.virtualScroll.destroy(),this.dimensions.destroy(),this.cleanUpClassName(),this._rafId&&cancelAnimationFrame(this._rafId)}on(e,t){return this.emitter.on(e,t)}off(e,t){return this.emitter.off(e,t)}onScrollEnd=e=>{e instanceof CustomEvent||(this.isScrolling===`smooth`||this.isScrolling===!1)&&e.stopPropagation()};dispatchScrollendEvent=()=>{this.options.wrapper.dispatchEvent(new CustomEvent(`scrollend`,{bubbles:this.options.wrapper===window,detail:{lenisScrollEnd:!0}}))};get overflow(){let e=this.isHorizontal?`overflow-x`:`overflow-y`;return getComputedStyle(this.rootElement)[e]}checkOverflow(){[`hidden`,`clip`].includes(this.overflow)?this.internalStop():this.internalStart()}onTransitionEnd=e=>{e.propertyName?.includes(`overflow`)&&e.target===this.rootElement&&this.checkOverflow()};setScroll(e){this.isHorizontal?this.options.wrapper.scrollTo({left:e,behavior:`instant`}):this.options.wrapper.scrollTo({top:e,behavior:`instant`})}onClick=e=>{let t=e.composedPath().filter(e=>e instanceof HTMLAnchorElement&&e.href).map(e=>new URL(e.href)),n=new URL(window.location.href);if(this.options.anchors){let e=t.find(e=>n.host===e.host&&n.pathname===e.pathname&&e.hash);if(e){let t=typeof this.options.anchors==`object`&&this.options.anchors?this.options.anchors:void 0,n=decodeURIComponent(e.hash);this.scrollTo(n,t);return}}this.options.stopInertiaOnNavigate&&t.some(e=>n.host===e.host&&n.pathname!==e.pathname)&&this.internalReset()};onPointerDown=e=>{e.button===1&&this.internalReset()};isTouchOnSelectionHandle(e){let t=window.getSelection();if(!t||t.isCollapsed||t.rangeCount===0)return!1;let n=e.targetTouches[0]??e.changedTouches[0];if(!n)return!1;let r=t.getRangeAt(0).getClientRects();if(r.length===0)return!1;let i=r[0],a=r[r.length-1],o=Math.hypot(n.clientX-i.left,n.clientY-i.top)<=40,s=Math.hypot(n.clientX-a.right,n.clientY-a.bottom)<=40;return o||s}onVirtualScroll=e=>{if(typeof this.options.virtualScroll==`function`&&this.options.virtualScroll(e)===!1)return;let{deltaX:t,deltaY:n,event:r}=e;if(this.emitter.emit(`virtual-scroll`,{deltaX:t,deltaY:n,event:r}),r.ctrlKey||r.lenisStopPropagation)return;let i=r.type.includes(`touch`),a=r.type.includes(`wheel`);if(i&&this.isIos&&(r.type===`touchstart`&&(this._isDraggingSelection=this.isTouchOnSelectionHandle(r)),this._isDraggingSelection)){r.type===`touchend`&&(this._isDraggingSelection=!1);return}this.isTouching=r.type===`touchstart`||r.type===`touchmove`;let o=t===0&&n===0;if(this.options.syncTouch&&i&&r.type===`touchstart`&&o&&!this.isStopped&&!this.isLocked){this.internalReset();return}let s=this.options.gestureOrientation===`vertical`&&n===0||this.options.gestureOrientation===`horizontal`&&t===0,c=this.options.allowNestedScroll===`smooth`;if(o||s&&!c)return;let l=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`;if(this._adopter&&l!==(this.isHorizontal?`horizontal`:`vertical`))return;let u=r.composedPath();u=u.slice(0,u.indexOf(this.rootElement));let d=this.options.prevent,f=e=>typeof d==`function`&&d?.(e)||e.hasAttribute?.(`data-lenis-prevent`)||l===`vertical`&&e.hasAttribute?.(`data-lenis-prevent-vertical`)||l===`horizontal`&&e.hasAttribute?.(`data-lenis-prevent-horizontal`)||i&&e.hasAttribute?.(`data-lenis-prevent-touch`)||a&&e.hasAttribute?.(`data-lenis-prevent-wheel`),p=u.find(e=>e instanceof HTMLElement&&(f(e)||this.options.allowNestedScroll&&this.hasNestedScroll(e,{deltaX:t,deltaY:n})));if(p){c&&(a&&this.options.smoothWheel||i&&this.options.syncTouch)&&!u.slice(u.indexOf(p)).some(e=>e instanceof HTMLElement&&f(e))&&this.isNestedAdoptable(p)&&this.adoptNestedScroller(p,e);return}if(s)return;let m=this.options.syncTouch&&i||this.options.smoothWheel&&a,h=!m&&r.type===`touchmove`&&!r.cancelable;if(this.isStopped||this.isLocked&&!h){r.cancelable&&r.preventDefault();return}if(!m){this.isScrolling=`native`,this.isLocked=!1,this.animate.stop(),this.settleNativeScrollLater(),r.lenisStopPropagation=!0;return}let g=n;this.options.gestureOrientation===`both`?g=Math.abs(n)>Math.abs(t)?n:t:this.options.gestureOrientation===`horizontal`&&(g=t),(!this.options.overscroll||this.options.infinite||this.options.wrapper!==window&&this.limit>0&&(this.animatedScroll>0&&this.animatedScroll<this.limit||this.animatedScroll===0&&(this._adopter?g:n)>0||this.animatedScroll===this.limit&&(this._adopter?g:n)<0))&&(r.lenisStopPropagation=!0),r.cancelable&&r.preventDefault();let _=i&&this.options.syncTouch,v=i&&r.type===`touchend`;v&&(g=Math.sign(g)*Math.abs(this.velocity)**this.options.touchInertiaExponent),this.scrollTo(this.targetScroll+g,{programmatic:!1,..._?{lerp:v?this.options.syncTouchLerp:1}:{lerp:this.options.lerp,duration:this.options.duration,easing:this.options.easing}})};resize(){this.sweepNestedInstances(),this.dimensions.resize(),this.animatedScroll=this.targetScroll=this.actualScroll,this.emit()}emit(){this.emitter.emit(`scroll`,this)}onNativeScroll=()=>{if(this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this._preventNextNativeScrollEvent)this._preventNextNativeScrollEvent=!1;else if(this.isScrolling===!1||this.isScrolling===`native`){let e=this.animatedScroll;this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity,this.velocity=this.animatedScroll-e,this.direction=Math.sign(this.animatedScroll-e),this.isStopped||(this.isScrolling=`native`),this.emit(),this.settleNativeScrollLater()}};settleNativeScrollLater(){this._resetVelocityTimeout!==null&&clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=setTimeout(()=>{this._resetVelocityTimeout=null,this.isScrolling!==`smooth`&&(this.isScrolling!==!1||this.velocity!==0)&&(this.lastVelocity=this.velocity,this.velocity=0,this.isScrolling=!1,this.emit())},400)}internalReset(){this.isLocked=!1,this.isScrolling=!1,this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity=0,this.animate.stop()}reset(){this.internalReset(),this.emit()}start(){this.isStopped&&(this.options.autoToggle?this.rootElement.style.removeProperty(`overflow`):this.internalStart())}internalStart(){this.isStopped&&(this.internalReset(),this.isStopped=!1,this.emit())}stop(){this.isStopped||(this.options.autoToggle?this.rootElement.style.setProperty(`overflow`,`clip`):this.internalStop())}internalStop(){this.isStopped||(this.internalReset(),this.isStopped=!0,this.emit())}lock(){this._isManuallyLocked=!0,this.updateClassName()}unlock(){this._isManuallyLocked=!1,this._isLocked=!1,this.updateClassName()}raf=e=>{let t=this.time||e;if(this.time=e,this.animate.advance((e-t)*.001),this.nestedInstances.size>0){for(let n of this.nestedInstances)n.time=t,n.raf(e);++this._nestedSweepFrame>=60&&(this._nestedSweepFrame=0,this.sweepNestedInstances())}this.options.autoRaf&&(this._rafId=this.isAnimating?requestAnimationFrame(this.raf):null)};get isAnimating(){if(this.animate.isRunning)return!0;for(let e of this.nestedInstances)if(e.isAnimating)return!0;return!1}startRaf(){if(this._adopter)return this._adopter.startRaf();this.options.autoRaf&&this._rafId===null&&(this._rafId=requestAnimationFrame(e=>{this.time=e-1e3/60,this.raf(e)}))}scrollTo(e,{offset:n=0,immediate:r=!1,lock:i=!1,programmatic:a=!0,lerp:o=a?this.options.lerp:void 0,duration:s=a?this.options.duration:void 0,easing:c=a?this.options.easing:void 0,onStart:l,onComplete:u,force:d=!1,userData:p}={}){if(this.prefersReducedMotion&&(a?r=!0:(o=1,s=void 0,c=void 0)),(this.isStopped||this._isLocked)&&!d)return;let m=e,h=n;if(typeof m==`string`&&[`top`,`left`,`start`,`#`].includes(m))m=0;else if(typeof m==`string`&&[`bottom`,`right`,`end`].includes(m))m=this.limit;else{let e=null;if(typeof m==`string`?(e=m.startsWith(`#`)?document.getElementById(m.slice(1)):document.querySelector(m),e||(m===`#top`?m=0:console.warn(`Lenis: Target not found`,m))):m instanceof Element&&(e=m),e){if(this.options.wrapper!==window){let e=this.rootElement.getBoundingClientRect();h-=this.isHorizontal?e.left:e.top}let t=e.getBoundingClientRect(),n=getComputedStyle(e),r=this.isHorizontal?Number.parseFloat(n.scrollMarginLeft):Number.parseFloat(n.scrollMarginTop),i=getComputedStyle(this.rootElement),a=this.isHorizontal?Number.parseFloat(i.scrollPaddingLeft):Number.parseFloat(i.scrollPaddingTop);m=(this.isHorizontal?t.left:t.top)+this.animatedScroll-(Number.isNaN(r)?0:r)-(Number.isNaN(a)?0:a)}}if(typeof m==`number`){if(m+=h,this.options.infinite){if(a){this.targetScroll=this.animatedScroll=this.scroll;let e=m-this.animatedScroll;e>this.limit/2?m-=this.limit:e<-this.limit/2&&(m+=this.limit)}}else m=t(0,m,this.limit);m===this.targetScroll?(l?.(this),u?.(this)):(this.userData=p??{},r?(this.animatedScroll=this.targetScroll=m,this.setScroll(this.scroll),this.internalReset(),this.preventNextNativeScrollEvent(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()})):(a||(this.targetScroll=m),typeof s==`number`&&typeof c!=`function`?c=f:typeof c==`function`&&typeof s!=`number`&&(s=1),this.animate.fromTo(this.animatedScroll,m,{duration:s,easing:c,lerp:o,onStart:()=>{i&&(this.isLocked=!0),this.isScrolling=`smooth`,l?.(this)},onUpdate:(e,t)=>{this.isScrolling=`smooth`,this.lastVelocity=this.velocity,this.velocity=e-this.animatedScroll,this.direction=Math.sign(this.velocity),this.animatedScroll=e,this.setScroll(this.scroll),a&&(this.targetScroll=e),t||this.emit(),t&&(this.internalReset(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()}),this.preventNextNativeScrollEvent())}}),this.startRaf()))}}preventNextNativeScrollEvent(){this._preventNextNativeScrollEvent=!0,requestAnimationFrame(()=>{this._preventNextNativeScrollEvent=!1})}sweepNestedInstances(){for(let e of this.nestedInstances)e.rootElement.isConnected||(this.nestedInstances.delete(e),e.destroy())}isNestedAdoptable(e){return!(p.has(e)||e instanceof HTMLInputElement||e instanceof HTMLTextAreaElement||e instanceof HTMLSelectElement||e.isContentEditable)}adoptNestedScroller(e,t){let r=getComputedStyle(e),i=[`auto`,`overlay`,`scroll`].includes(r.overflowX)&&e.scrollWidth>e.clientWidth,a=[`auto`,`overlay`,`scroll`].includes(r.overflowY)&&e.scrollHeight>e.clientHeight,o=i&&!a?`horizontal`:`vertical`,s=window.lenis?.horizontal,c=new n({wrapper:e,content:e.firstElementChild??e,eventsTarget:e,orientation:o,gestureOrientation:o,smoothWheel:this.options.smoothWheel,syncTouch:this.options.syncTouch,syncTouchLerp:this.options.syncTouchLerp,touchInertiaExponent:this.options.touchInertiaExponent,duration:this.options.duration,easing:this.options.easing,lerp:this.options.lerp,touchMultiplier:this.options.touchMultiplier,wheelMultiplier:this.options.wheelMultiplier,autoResize:this.options.autoResize,prevent:this.options.prevent,overscroll:this.options.overscroll,allowNestedScroll:this.options.allowNestedScroll,naiveDimensions:this.options.naiveDimensions,respectReducedMotion:this.options.respectReducedMotion,infinite:!1,anchors:!1,autoToggle:!1,stopInertiaOnNavigate:!1,autoRaf:!1});c._adopter=this,window.lenis&&(window.lenis.horizontal=s),this.nestedInstances.add(c),t.event.type.includes(`touch`)&&(c.virtualScroll.touchStart.x=this.virtualScroll.touchStart.x,c.virtualScroll.touchStart.y=this.virtualScroll.touchStart.y,c.virtualScroll.lastDelta.x=this.virtualScroll.lastDelta.x,c.virtualScroll.lastDelta.y=this.virtualScroll.lastDelta.y),c.onVirtualScroll(t)}hasNestedScroll(e,{deltaX:t,deltaY:n}){let r=Date.now();e._lenis||={};let i=e._lenis,a,o,s,c,l,u,d,f,p,m;if(r-(i.time??0)>2e3){i.time=Date.now();let t=window.getComputedStyle(e);if(i.computedStyle=t,a=[`auto`,`overlay`,`scroll`].includes(t.overflowX),o=[`auto`,`overlay`,`scroll`].includes(t.overflowY),l=[`auto`].includes(t.overscrollBehaviorX),u=[`auto`].includes(t.overscrollBehaviorY),i.hasOverflowX=a,i.hasOverflowY=o,!(a||o))return!1;d=e.scrollWidth,f=e.scrollHeight,p=e.clientWidth,m=e.clientHeight,s=d>p,c=f>m,i.isScrollableX=s,i.isScrollableY=c,i.scrollWidth=d,i.scrollHeight=f,i.clientWidth=p,i.clientHeight=m,i.hasOverscrollBehaviorX=l,i.hasOverscrollBehaviorY=u}else s=i.isScrollableX,c=i.isScrollableY,a=i.hasOverflowX,o=i.hasOverflowY,d=i.scrollWidth,f=i.scrollHeight,p=i.clientWidth,m=i.clientHeight,l=i.hasOverscrollBehaviorX,u=i.hasOverscrollBehaviorY;if(!(a&&s||o&&c))return!1;let h=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`,g,_,v,y,b,x;if(h===`horizontal`)g=Math.round(e.scrollLeft),_=d-p,v=t,y=a,b=s,x=l;else if(h===`vertical`)g=Math.round(e.scrollTop),_=f-m,v=n,y=o,b=c,x=u;else return!1;return!x&&(g>=_||g<=0)||(v>0?g<_:g>0)&&y&&b}get rootElement(){return this.options.wrapper===window?document.documentElement:this.options.wrapper}get limit(){return this.options.naiveDimensions?this.isHorizontal?this.rootElement.scrollWidth-this.rootElement.clientWidth:this.rootElement.scrollHeight-this.rootElement.clientHeight:this.dimensions.limit[this.isHorizontal?`x`:`y`]}get isHorizontal(){return this.options.orientation===`horizontal`}get actualScroll(){let e=this.options.wrapper;return this.isHorizontal?e.scrollX??e.scrollLeft:e.scrollY??e.scrollTop}get scroll(){return this.options.infinite?i(this.animatedScroll,this.limit):this.animatedScroll}get progress(){return this.limit===0?1:this.scroll/this.limit}get isScrolling(){return this._isScrolling}set isScrolling(e){this._isScrolling!==e&&(this._isScrolling=e,this.updateClassName())}get isStopped(){return this._isStopped}set isStopped(e){this._isStopped!==e&&(this._isStopped=e,this.updateClassName())}get isLocked(){return this._isLocked||this._isManuallyLocked}set isLocked(e){this._isLocked!==e&&(this._isLocked=e,this.updateClassName())}get isSmooth(){return this.isScrolling===`smooth`}get prefersReducedMotion(){return this.options.respectReducedMotion&&this.reducedMotionMediaQuery.matches}get className(){let e=`lenis`;return this.options.autoToggle&&(e+=` lenis-autoToggle`),this.isStopped&&(e+=` lenis-stopped`),this.isLocked&&(e+=` lenis-locked`),this.isScrolling&&(e+=` lenis-scrolling`),this.isScrolling===`smooth`&&(e+=` lenis-smooth`),e}updateClassName(){this.cleanUpClassName(),this.className.split(` `).forEach(e=>{this.rootElement.classList.add(e)})}cleanUpClassName(){for(let e of Array.from(this.rootElement.classList))(e===`lenis`||e.startsWith(`lenis-`))&&this.rootElement.classList.remove(e)}};globalThis.Lenis=m,globalThis.Lenis.prototype=m.prototype})();
+//# sourceMappingURL=lenis.min.js.map
+</script>
+<script>
+/* ---------- Spinning counter (transitions-dev #26) ---------- */
+const STEP = (50 * Math.PI) / 180, ENTER_MS = 120, FADE_END = 1.8, LAND_AT = 0.6, ARRIVE_AT = 0.29, CLEAR_MS = 200;
+function token(name, fallback) { const v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)); return Number.isNaN(v) ? fallback : v; }
+function length(el, name, fallbackEm) {
+  const probe = document.createElement("span");
+  probe.style.cssText = `position:absolute;visibility:hidden;width:var(${name})`;
+  el.appendChild(probe); const px = probe.getBoundingClientRect().width; probe.remove();
+  return px || fallbackEm * (parseFloat(getComputedStyle(el).fontSize) || 24);
+}
+function bezier([x1, y1, x2, y2]) {
+  const at = (a, b, t) => 3 * a * t * (1 - t) * (1 - t) + 3 * b * t * t * (1 - t) + t * t * t;
+  return (x) => { if (x <= 0) return 0; if (x >= 1) return 1; let lo = 0, hi = 1, t = x;
+    for (let i = 0; i < 20; i++) { if (at(x1, x2, t) < x) lo = t; else hi = t; t = (lo + hi) / 2; } return at(y1, y2, t); };
+}
+function readTokens(el) {
+  const css = getComputedStyle(document.documentElement);
+  const m = css.getPropertyValue("--reel-ease").match(/cubic-bezier\(([^)]+)\)/);
+  return { stepDur: token("--reel-step-dur", 130), stagger: token("--reel-stagger", 90),
+    ease: bezier(m ? m[1].split(",").map(parseFloat) : [0.35, -0.02, 0.43, 1]),
+    offset: length(el, "--reel-side-offset", 0.52), sideScale: token("--reel-side-scale", 0.7),
+    sideBlur: length(el, "--reel-side-blur", 0.083), sideOpacity: token("--reel-side-opacity", 0.17),
+    centerScale: token("--reel-center-scale", 0.9), centerBlur: length(el, "--reel-center-blur", 0.042),
+    anticDur: token("--reel-antic-dur", 100), anticScale: token("--reel-antic-scale", 0.94),
+    anticLift: length(el, "--reel-antic-lift", 0.125), landDur: token("--reel-land-dur", 740), landPeak: token("--reel-land-peak", 1.03) };
+}
+function smooth(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+function wave(s) { return s >= 1 ? 0 : Math.exp(-3 * s) * Math.cos(3 * Math.PI * s) * (1 - s); }
+const WAVE_TROUGH = (() => { let low = 0; for (let i = 1; i < 400; i++) low = Math.min(low, wave(i / 400)); return -low; })();
+function buildColumns(el, str) {
+  el.replaceChildren(); const cols = [];
+  for (const ch of str) {
+    if (ch < "0" || ch > "9") { const sep = document.createElement("span"); sep.className = "t-reel-sep"; sep.textContent = ch; el.appendChild(sep); continue; }
+    const col = document.createElement("span"); col.className = "t-reel-col";
+    const sizer = document.createElement("span"); sizer.className = "t-reel-sizer"; sizer.textContent = "0"; col.appendChild(sizer);
+    const cells = [];
+    for (let d = 0; d < 10; d++) { const cell = document.createElement("span"); cell.className = "t-reel-digit"; cell.textContent = String(d); col.appendChild(cell); cells.push(cell); }
+    el.appendChild(col); cols.push({ cells, digit: +ch });
+  }
+  return cols;
+}
+function rest(col, digit) { col.cells.forEach((cell, d) => { cell.style.transform = "none"; cell.style.filter = "none"; cell.style.zIndex = ""; cell.style.opacity = d === digit ? "1" : "0"; }); }
+function look(dist, middle, o) {
+  const angle = Math.min(dist * STEP, Math.PI / 2);
+  const face = (Math.cos(angle) - Math.cos(STEP)) / (1 - Math.cos(STEP));
+  return { angle, scale: o.sideScale + (middle - o.sideScale) * face,
+    back: dist <= 1 ? 1 + (o.sideOpacity - 1) * dist : o.sideOpacity * (1 - (dist - 1) / (FADE_END - 1)) };
+}
+function place(col, pos, spread, middle, o, land) {
+  const radius = o.offset / Math.sin(STEP);
+  col.cells.forEach((cell, d) => {
+    let p = (((d - pos) % 10) + 10) % 10; if (p > 5) p -= 10;
+    const dist = Math.abs(p);
+    if (dist >= FADE_END) { cell.style.opacity = "0"; return; }
+    const l = look(dist, middle, o);
+    let y = (p < 0 ? 1 : -1) * radius * Math.sin(l.angle);
+    const blur = (o.centerBlur + (o.sideBlur - o.centerBlur) * Math.min(dist, 1)) * spread;
+    const away = Math.max(0, Math.min(1, (dist - 0.3) / 0.5));
+    let opacity = l.back * (1 - (1 - spread) * away), scale = l.scale, z = 100 - Math.round(dist * 10);
+    if (land && d === col.digit) { y = y * land.arrive + land.lift; scale = land.scale; opacity = land.opacity; z = 200; }
+    cell.style.transform = `translateY(${y.toFixed(2)}px) scale(${scale.toFixed(4)})`;
+    cell.style.filter = blur > 0.01 ? `blur(${blur.toFixed(2)}px)` : "none";
+    cell.style.opacity = opacity.toFixed(3); cell.style.zIndex = String(z);
+  });
+}
+function roll(el, str) {
+  el.setAttribute("aria-label", str);
+  const cols = buildColumns(el, str);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { cols.forEach((c) => rest(c, c.digit)); return; }
+  const o = readTokens(el);
+  cols.forEach((c) => { c.from = 0; rest(c, 0); if (c.digit === 0) c.done = true; });
+  const t0 = performance.now();
+  const tick = () => {
+    const t = performance.now() - t0; let running = false;
+    cols.forEach((c, i) => {
+      if (c.done) return;
+      const local = t - i * o.stagger;
+      if (local <= 0) { running = true; return; }
+      const total = (c.digit - c.from + 10) % 10;
+      const pos = c.from + total * o.ease(local / (total * o.stepDur));
+      const enter = Math.min(1, local / ENTER_MS);
+      if (c.landAt === undefined && c.from + total - pos < LAND_AT) c.landAt = t;
+      const since = c.landAt === undefined ? -1 : t - c.landAt;
+      if (since >= o.anticDur + o.landDur) { rest(c, c.digit); c.done = true; return; }
+      running = true;
+      const middle = 1 + (o.centerScale - 1) * enter;
+      let spread = enter, land = null;
+      if (since >= 0) {
+        if (!c.landFrom) c.landFrom = look(c.from + total - pos, middle, o);
+        const arrive = 1 - smooth(since / (o.anticDur + o.landDur * ARRIVE_AT));
+        if (since < o.anticDur) {
+          const a = smooth(since / o.anticDur);
+          land = { scale: c.landFrom.scale + (o.anticScale - c.landFrom.scale) * a, lift: -o.anticLift * a, opacity: c.landFrom.back + (1 - c.landFrom.back) * a, arrive };
+        } else {
+          const sp = since - o.anticDur, sn = sp / o.landDur, w = wave(sn);
+          land = { scale: sn < 1 / 6 ? 1 + (o.anticScale - 1) * w : 1 - ((o.landPeak - 1) * w) / WAVE_TROUGH, lift: -o.anticLift * w, opacity: 1, arrive };
+          spread = 1 - Math.min(1, sp / CLEAR_MS);
+        }
+      }
+      place(c, pos, spread, middle, o, land);
+    });
+    if (running) requestAnimationFrame(tick);
+  };
+  tick();
+}
+
+/* ---------- Accordion (transitions-dev #21) ---------- */
+document.querySelectorAll(".t-acc").forEach((acc) => {
+  const head = acc.querySelector(".t-acc-head");
+  head.addEventListener("click", () => {
+    const open = acc.getAttribute("data-open") === "true";
+    acc.setAttribute("data-open", String(!open));
+    head.setAttribute("aria-expanded", String(!open));
+  });
+});
+
+/* ---------- Highlight today's hours (St. Paul time) ---------- */
+(() => {
+  const day = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Chicago" })).getDay();
+  document.querySelectorAll(".hours li").forEach((li) => { if (li.dataset.days.split(",").includes(String(day))) li.classList.add("today"); });
+})();
+
+/* ---------- GSAP + Lenis ---------- */
+if (window.gsap && window.ScrollTrigger) {
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Lenis smooth scroll, driven by the GSAP ticker (one frame driver only)
+  let lenis = null;
+  if (window.Lenis) {
+    lenis = new Lenis({ autoRaf: false, anchors: true });
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  // Counters roll once when the band scrolls into view
+  const reels = document.querySelectorAll(".t-reel");
+  ScrollTrigger.create({ trigger: ".proof", start: "top 85%", once: true,
+    onEnter: () => reels.forEach((el, i) => setTimeout(() => roll(el, el.dataset.value), i * 150)) });
+
+  const mm = gsap.matchMedia();
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
+    // Initial states first (prevents a flash of unstyled content)
+    gsap.set([".eyebrow", ".hero h1", ".hero .subtitle", ".btn-primary", ".btn-ghost", ".scroll-down"], { opacity: 0, y: 30 });
+    gsap.set(".feature-card", { opacity: 0, y: 55, rotateX: 18 });
+    gsap.set([".service-slot", ".panel", ".t-acc"], { opacity: 0, y: 30 });
+
+    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+    tl.to(".hero .eyebrow", { opacity: 1, y: 0, duration: 0.6 })
+      .to(".hero h1", { opacity: 1, y: 0, duration: 0.8 }, "-=0.3")
+      .to(".hero .subtitle", { opacity: 1, y: 0, duration: 0.6 }, "-=0.5")
+      .to(".hero .btn-primary, .hero .btn-ghost", { opacity: 1, y: 0, duration: 0.5, stagger: 0.08 }, "-=0.3")
+      .to(".scroll-down", { opacity: 1, y: 0, duration: 0.4 }, "-=0.2");
+
+    // Section eyebrows and remaining buttons reveal as they scroll in
+    gsap.utils.toArray(".section-head .eyebrow, .closing-cta .btn-primary, .visit .btn-ghost").forEach((el) => {
+      gsap.to(el, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 90%" } });
+    });
+
+    ScrollTrigger.batch(".feature-card", { start: "top 80%",
+      onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, rotateX: 0, duration: 0.8, stagger: 0.11, ease: "power2.out" }) });
+    ScrollTrigger.batch(".service-slot, .panel, .t-acc", { start: "top 85%",
+      onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, duration: 0.6, stagger: 0.07, ease: "power2.out" }) });
+
+    // Mouse parallax, only with a real pointer
+    if (matchMedia("(pointer: fine)").matches) {
+      const hero = document.querySelector(".hero");
+      const back = gsap.quickTo(".hero-shapes-back", "x", { duration: 0.8 }), backY = gsap.quickTo(".hero-shapes-back", "y", { duration: 0.8 });
+      const mid = gsap.quickTo(".hero-shapes-mid", "x", { duration: 0.8 }), midY = gsap.quickTo(".hero-shapes-mid", "y", { duration: 0.8 });
+      const cx = gsap.quickTo(".hero .container", "x", { duration: 0.8 }), cy = gsap.quickTo(".hero .container", "y", { duration: 0.8 });
+      hero.addEventListener("mousemove", (e) => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 2, y = (e.clientY / window.innerHeight - 0.5) * 2;
+        back(x * 45); backY(y * 22); mid(x * 22); midY(y * 11); cx(x * 8); cy(y * 5);
+      });
+    }
+  });
+} else {
+  // GSAP failed to load: show numbers as plain text, nothing hidden
+  document.querySelectorAll(".t-reel").forEach((el) => (el.textContent = el.dataset.value));
+}
+</script>
+</body>
+</html>
